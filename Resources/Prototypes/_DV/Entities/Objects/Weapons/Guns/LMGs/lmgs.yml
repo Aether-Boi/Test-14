@@ -35,7 +35,7 @@
     maxAngle: 30
     angleIncrease: 4
     angleDecay: 16
-    fireRate: 4
+    fireRate: 3
     selectedMode: FullAuto
     availableModes:
     - FullAuto
@@ -44,6 +44,7 @@
     soundEmpty:
       path: /Audio/Weapons/Guns/Empty/lmg_empty.ogg
   - type: GunBipod
+    setupDelay: 2
     minAngle: -12
     maxAngle: -20
     angleDecay: 4
@@ -78,3 +79,7 @@
     price: 500
   - type: UseDelay
     delay: 1
+  - type: PreventStealth
+  - type: Tag
+    tags:
+    - ParcelWrapBlacklist
