@@ -32,11 +32,26 @@ public sealed class EmitBuzzWhileDamagedSystem : EntitySystem
 
         while (query.MoveNext(out var uid, out var emitBuzzOnCritComponent, out var mobStateComponent, out var thresholdsComponent, out var damageableComponent))
         {
-
+            // DeltaV - Start replicator buzz near critical anti-spam.
             if (_mobState.IsDead(uid, mobStateComponent)
-                || !_mobThreshold.TryGetThresholdForState(uid, MobState.Critical, out var threshold, thresholdsComponent)
-                || damageableComponent.TotalDamage < threshold / 2)
+                || !_mobThreshold.TryGetThresholdForState(uid, MobState.Critical, out var threshold, thresholdsComponent))
+            {
+                emitBuzzOnCritComponent.HasBuzzedWhileDamaged = false;
+                emitBuzzOnCritComponent.AccumulatedFrametime = 0f;
                 continue;
+            }
+
+            if (damageableComponent.TotalDamage < threshold / 2)
+            {
+                emitBuzzOnCritComponent.HasBuzzedWhileDamaged = false;
+                emitBuzzOnCritComponent.AccumulatedFrametime = 0f;
+                continue;
+            }
+
+            if (emitBuzzOnCritComponent.SingleBuzzUntilRecovered && emitBuzzOnCritComponent.HasBuzzedWhileDamaged)
+                continue;
+
+            // DeltaV - End replicator buzz near critical anti-spam.
 
             emitBuzzOnCritComponent.AccumulatedFrametime += frameTime;
 
@@ -48,8 +63,9 @@ public sealed class EmitBuzzWhileDamagedSystem : EntitySystem
             if (_gameTiming.CurTime <= emitBuzzOnCritComponent.LastBuzzPopupTime + emitBuzzOnCritComponent.BuzzPopupCooldown)
                 continue;
 
-            // Start buzzing
+            // DeltaV - Start buzzing
             emitBuzzOnCritComponent.LastBuzzPopupTime = _gameTiming.CurTime;
+            emitBuzzOnCritComponent.HasBuzzedWhileDamaged = true;
             _popupSystem.PopupEntity(Loc.GetString("silicon-behavior-buzz"), uid);
             Spawn("EffectSparks", Transform(uid).Coordinates);
             _audio.PlayPvs(emitBuzzOnCritComponent.Sound, uid, AudioHelpers.WithVariation(0.05f, _robustRandom));
