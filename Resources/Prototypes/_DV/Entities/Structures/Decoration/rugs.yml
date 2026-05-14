@@ -1,0 +1,131 @@
+- type: entity
+  id: N14CarpetSingleBase
+  parent: BaseStructure
+  description: Better than the floor.
+  abstract: true
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+  - type: Physics
+    canCollide: false
+  - type: Fixtures
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 10
+        behaviors:
+          - !type:DoActsBehavior
+            acts: [ "Destruction" ]
+          - !type:SpawnEntitiesBehavior
+            spawn:
+              MaterialCloth1:
+                min: 3
+                max: 3
+
+# 64x64 rugs
+- type: entity
+  id: N14RugBlue
+  parent: N14CarpetSingleBase
+  name: blue rug
+  description: A modern looking blue rug.
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/rugs.rsi
+    state: blue
+  - type: Construction
+    graph: N14RugRecipes
+    node: blueRug
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 10
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CarpetBlue:
+            min: 4
+            max: 4
+
+- type: entity
+  id: N14RugPurple
+  parent: N14RugBlue
+  name: purple rug
+  description: A fancy looking purple rug.
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/rugs.rsi
+    state: purple
+  - type: Construction
+    graph: N14RugRecipes
+    node: purpleRug
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 10
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CarpetPurple:
+            min: 4
+            max: 4
+
+- type: entity
+  id: N14RugRed
+  parent: N14RugBlue
+  name: red rug
+  description: A fancily patterned red rug. Looks expensive.
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/rugs.rsi
+    state: red
+  - type: Construction
+    graph: N14RugRecipes
+    node: redRug
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 10
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Carpet:
+            min: 4
+            max: 4
+
+- type: entity
+  id: N14RugYellow
+  parent: N14RugBlue
+  name: orange rug
+  description: A patterned orange rug.
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Sprite
+    sprite: _DV/Structures/Decoration/rugs.rsi
+    state: yellow
+  - type: Construction
+    graph: N14RugRecipes
+    node: orangeRug
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 10
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CarpetOrange:
+            min: 4
+            max: 4
