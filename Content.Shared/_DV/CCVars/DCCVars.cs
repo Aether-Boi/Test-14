@@ -301,4 +301,11 @@ public sealed partial class DCCVars
     /// </summary>
     public static readonly CVarDef<int> CosmicCultFinaleDelaySeconds =
         CVarDef.Create("cosmiccult.extra_entropy_for_finale", 1, CVar.SERVER);
+
+    /// <summary>
+    /// The time for which an SSD player is considered to be recently SSD, in seconds.
+    /// Default is 10 minutes.
+    /// </summary>
+    public static readonly CVarDef<float> SsdIndicatorRecentSeconds =
+        CVarDef.Create("deltav.ssd.recent_seconds", 600f, CVar.SERVER);
 }
