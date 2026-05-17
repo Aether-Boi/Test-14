@@ -108,9 +108,10 @@
   - ClothingUniformJumpskirtHoS
   - ClothingUniformJumpsuitHosFormal
   - ClothingUniformJumpskirtHosFormal
-  - ClothingUniformJumpsuitHoSAlt
-  - ClothingUniformJumpskirtHoSAlt
-  - ClothingUniformJumpsuitHoSBlue
+  - ClothingUniformJumpsuitHoSTurtle
+  - ClothingUniformJumpskirtHoSTurtle
+  #- ClothingUniformJumpsuitHoSBlue # Replaced with ClothingUniformJumpsuitHoSWhite
+  - ClothingUniformJumpsuitHoSWhite
   - ClothingUniformJumpsuitHoSGrey
   - ClothingUniformJumpsuitHoSParadeMale
   - ClothingUniformJumpskirtHoSParadeMale
@@ -128,6 +129,9 @@
   - ClothingHeadHatWarden
   - ClothingUniformJumpsuitWarden
   - ClothingUniformJumpskirtWarden
+  - ClothingUniformJumpsuitSecCadet
+  - ClothingUniformJumpskirtSecCadet
+  - ClothingHeadHatBeretCadet
 
 - type: latheRecipePack
   parent:
