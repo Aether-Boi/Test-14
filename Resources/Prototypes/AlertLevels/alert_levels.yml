@@ -46,7 +46,7 @@
   # Begin Starlight Additions
     orange:
       announcement: alert-level-orange-announcement
-      selectable: true
+      selectable: false # DeltaV - Don't allow the station to set it manually
       sound:
         path: /Audio/_Starlight/misc/orange.ogg
       color: "#ff8119"
