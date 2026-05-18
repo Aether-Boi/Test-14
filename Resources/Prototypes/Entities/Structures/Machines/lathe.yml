@@ -456,6 +456,7 @@
     - SecurityAmmoStatic
     - SecurityWeaponsStatic
     # Being DeltaV Additions
+    - SecurityMachines
     - ReportingStatic
     - SecurityRubberAmmoStatic
     - SecurityShotgunDrumsStatic
